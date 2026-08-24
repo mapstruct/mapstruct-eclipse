@@ -65,7 +65,7 @@ public class MappingAnnotationCompletionProposalComputer extends AbstractAnnotat
 
         List<ICompletionProposal> returnValue = new ArrayList<ICompletionProposal>();
 
-        ASTParser parser = ASTParser.newParser( AST.JLS8 );
+        ASTParser parser = ASTParser.newParser( AST.getJLSLatest() );
         parser.setKind( ASTParser.K_COMPILATION_UNIT );
         parser.setSource( compilationUnit );
         parser.setResolveBindings( true );

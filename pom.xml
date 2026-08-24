@@ -38,6 +38,7 @@
 
     <modules>
         <module>build-config</module>
+        <module>org.mapstruct.eclipse.target</module>
         <module>org.mapstruct.eclipse</module>
         <module>org.mapstruct.eclipse.feature</module>
         <module>org.mapstruct.eclipse.repository</module>
