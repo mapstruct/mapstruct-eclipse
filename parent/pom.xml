@@ -99,7 +99,7 @@
                 <plugin>
                     <groupId>com.mycila</groupId>
                     <artifactId>license-maven-plugin</artifactId>
-                    <version>2.7</version>
+                    <version>4.6</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -136,21 +136,40 @@
                 <groupId>com.mycila</groupId>
                 <artifactId>license-maven-plugin</artifactId>
                 <configuration>
-                    <header>../LICENSE.txt</header>
                     <strictCheck>true</strictCheck>
-                    <excludes>
-                        <exclude>.idea/**</exclude>
-                        <exclude>**/build-config/checkstyle.xml</exclude>
-                        <exclude>copyright.txt</exclude>
-                        <exclude>**/LICENSE.txt</exclude>
-                        <exclude>README.md</exclude>
-                        <exclude>.gitattributes</exclude>
-                        <exclude>.gitignore</exclude>
-                        <exclude>.checkstyle</exclude>
-                        <exclude>.mvn/**</exclude>
-                        <exclude>**/*.target</exclude>
-                        <exclude>**/.tycho-consumer-pom.xml</exclude>
-                    </excludes>
+                    <useDefaultExcludes>true</useDefaultExcludes>
+                    <licenseSets>
+                        <licenseSet>
+                            <header>${maven.multiModuleProjectDirectory}/LICENSE.txt</header>
+                            <includes>
+                                <include>**/*.java</include>
+                                <include>**/*.xml</include>
+                                <include>**/*.properties</include>
+                                <include>**/*.MF</include>
+                            </includes>
+                            <excludes>
+                                <exclude>**/pom.xml</exclude>
+                                <exclude>**/target/**</exclude>
+                                <exclude>**/generated-sources/**</exclude>
+                                <exclude>**/generated-test-sources/**</exclude>
+                                <exclude>**/.tycho-consumer-pom.xml</exclude>
+                                <exclude>**/build-config/checkstyle.xml</exclude>
+                                <exclude>**/LICENSE.txt</exclude>
+                                <exclude>**/*.target</exclude>
+                                <exclude>**/*.png</exclude>
+                                <exclude>**/*.jar</exclude>
+                                <exclude>**/*.zip</exclude>
+                                <exclude>**/META-INF/MANIFEST.MF</exclude>
+                                <exclude>copyright.txt</exclude>
+                                <exclude>README.md</exclude>
+                                <exclude>.idea/**</exclude>
+                                <exclude>.gitattributes</exclude>
+                                <exclude>.gitignore</exclude>
+                                <exclude>.checkstyle</exclude>
+                                <exclude>.mvn/**</exclude>
+                            </excludes>
+                        </licenseSet>
+                    </licenseSets>
                 </configuration>
                 <executions>
                     <execution>
