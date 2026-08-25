@@ -38,24 +38,10 @@
 
     <modules>
         <module>build-config</module>
+        <module>org.mapstruct.eclipse.target</module>
         <module>org.mapstruct.eclipse</module>
         <module>org.mapstruct.eclipse.feature</module>
         <module>org.mapstruct.eclipse.repository</module>
     </modules>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>com.mycila</groupId>
-                <artifactId>license-maven-plugin</artifactId>
-                <configuration>
-                    <header>LICENSE.txt</header>
-                    <excludes>
-                        <exclude>copyright.txt</exclude>
-                    </excludes>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
 
 </project>

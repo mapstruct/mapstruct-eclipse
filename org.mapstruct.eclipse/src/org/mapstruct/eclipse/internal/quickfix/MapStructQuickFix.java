@@ -1,4 +1,4 @@
-/**
+/*
  *  Copyright 2012-2017 Gunnar Morling (http://www.gunnarmorling.de/)
  *  and/or other contributors as indicated by the @authors tag. See the
  *  copyright.txt file in the distribution for a full listing of all
@@ -16,9 +16,20 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-package org.mapstruct.eclipse.internal.quickfix;
+/*
+ * //www.gunnarmorling.de/)
+and/or other contributors as indicated by the @authors tag. See the
+copyright.txt file in the distribution for a full listing of all
+contributors.
+ * //www.apache.org/licenses/LICENSE-2.0
 
-import java.util.Iterator;
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+ */
+package org.mapstruct.eclipse.internal.quickfix;
 
 import org.eclipse.core.resources.IMarker;
 import org.eclipse.core.resources.IResource;
@@ -28,22 +39,16 @@ import org.eclipse.jdt.core.IJavaElement;
 import org.eclipse.jdt.core.JavaCore;
 import org.eclipse.jdt.core.dom.AST;
 import org.eclipse.jdt.core.dom.ASTNode;
+import org.eclipse.jdt.core.dom.ASTParser;
 import org.eclipse.jdt.core.dom.CompilationUnit;
 import org.eclipse.jdt.core.dom.ImportDeclaration;
 import org.eclipse.jdt.core.dom.PrimitiveType;
 import org.eclipse.jdt.core.dom.rewrite.ASTRewrite;
-import org.eclipse.jdt.internal.ui.JavaPlugin;
-import org.eclipse.jdt.internal.ui.JavaPluginImages;
-import org.eclipse.jdt.internal.ui.javaeditor.EditorUtility;
-import org.eclipse.jdt.internal.ui.text.correction.ASTResolving;
+import org.eclipse.jdt.ui.ISharedImages;
+import org.eclipse.jdt.ui.JavaUI;
 import org.eclipse.jdt.ui.SharedASTProvider;
-import org.eclipse.jface.text.Position;
-import org.eclipse.jface.text.source.Annotation;
-import org.eclipse.jface.text.source.IAnnotationModel;
 import org.eclipse.swt.graphics.Image;
-import org.eclipse.ui.IEditorInput;
 import org.eclipse.ui.IMarkerResolution2;
-import org.eclipse.ui.texteditor.MarkerAnnotation;
 import org.mapstruct.eclipse.internal.quickfix.visitors.FindMethodByPositionVisitor;
 
 /**
@@ -51,7 +56,6 @@ import org.mapstruct.eclipse.internal.quickfix.visitors.FindMethodByPositionVisi
  *
  * @author Andreas Gudian
  */
-@SuppressWarnings("restriction")
 public abstract class MapStructQuickFix implements IMarkerResolution2 {
 
     @Override
@@ -62,12 +66,11 @@ public abstract class MapStructQuickFix implements IMarkerResolution2 {
             IJavaElement javaElement = JavaCore.create( resource );
 
             compilationUnit = (ICompilationUnit) javaElement.getAdapter( ICompilationUnit.class );
-            IEditorInput input = EditorUtility.getEditorInput( compilationUnit );
-            if ( input != null ) {
+            if ( compilationUnit != null ) {
                 CompilationUnit astCompilationUnit = toAST( compilationUnit );
 
                 ASTNode locatedNode =
-                    locateASTNodeForSartingOffset( findProblemStart( input, marker ), astCompilationUnit );
+                    locateASTNodeForSartingOffset( findProblemStart( marker ), astCompilationUnit );
                 if ( locatedNode != null ) {
                     ASTRewrite rewrite = getASTRewrite( astCompilationUnit, locatedNode, marker );
 
@@ -87,32 +90,11 @@ public abstract class MapStructQuickFix implements IMarkerResolution2 {
     }
 
     /**
-     * @param input editor input
      * @param marker the marker
-     * @return the offset of the problem, either as currently computed in an open (dirty) editor, or as originally
-     *         stated in the marker
+     * @return marker start offset or -1 when unavailable
      * @throws CoreException
      */
-    private static int findProblemStart(IEditorInput input, IMarker marker) throws CoreException {
-        IAnnotationModel model =
-            JavaPlugin.getDefault().getCompilationUnitDocumentProvider().getAnnotationModel( input );
-        if ( model != null ) {
-            Iterator<Annotation> iter = model.getAnnotationIterator();
-
-            while ( iter.hasNext() ) {
-                Annotation curr = iter.next();
-                if ( curr instanceof MarkerAnnotation ) {
-                    MarkerAnnotation annot = (MarkerAnnotation) curr;
-                    if ( marker.equals( annot.getMarker() ) ) {
-                        Position pos = model.getPosition( annot );
-                        if ( pos != null ) {
-                            return pos.getOffset();
-                        }
-                    }
-                }
-            }
-        }
-
+    private static int findProblemStart(IMarker marker) throws CoreException {
         Integer charStart = (Integer) marker.getAttribute( IMarker.CHAR_START );
 
         return charStart != null ? charStart : -1;
@@ -210,13 +192,16 @@ public abstract class MapStructQuickFix implements IMarkerResolution2 {
 
     @Override
     public Image getImage() {
-        return JavaPluginImages.get( JavaPluginImages.IMG_CORRECTION_CHANGE );
+        return JavaUI.getSharedImages().getImage( ISharedImages.IMG_OBJS_PUBLIC );
     }
 
     private static CompilationUnit toAST(ICompilationUnit unit) {
         CompilationUnit astRoot = SharedASTProvider.getAST( unit, SharedASTProvider.WAIT_YES, null );
         if ( astRoot == null ) {
-            astRoot = ASTResolving.createQuickFixAST( unit, null );
+            ASTParser parser = ASTParser.newParser( AST.getJLSLatest() );
+            parser.setSource( unit );
+            parser.setResolveBindings( true );
+            astRoot = (CompilationUnit) parser.createAST( null );
         }
         return astRoot;
     }

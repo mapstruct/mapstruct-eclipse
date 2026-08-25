@@ -50,7 +50,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
    </copyright>
 
-   <license url="http://www.apache.org/licenses/LICENSE-2.0">
+   <license url="https://www.apache.org/licenses/LICENSE-2.0">
       Copyright 2012-2017 Gunnar Morling (http://www.gunnarmorling.de/)
  and/or other contributors as indicated by the @authors tag. See the
  copyright.txt file in the distribution for a full listing of all
@@ -70,8 +70,8 @@ limitations under the License.
    </license>
 
    <url>
-      <update label="MapStruct Eclipse Plugin Update Site" url="https://dl.bintray.com/mapstruct/mapstruct-eclipse-site/"/>
-      <discovery label="MapStruct" url="http://www.mapstruct.org"/>
+      <update label="MapStruct Eclipse Plugin Project" url="https://github.com/mapstruct/mapstruct-eclipse"/>
+      <discovery label="MapStruct" url="https://mapstruct.org"/>
    </url>
 
    <requires>
